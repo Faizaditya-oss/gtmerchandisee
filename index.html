@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GT Merch</title>
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Knewave&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+    rel="stylesheet">
+    <script src="./src/hamburger.js" defer></script>
+  </head>
+  
+<body class="bg-neutral-900 font-['Poppins']">
+<!-- Navbar Start -->
+<nav class="sticky top-0 z-50 bg-neutral-900 shadow-lg flex flex-row text-white max-w-6xl mx-auto justify-between items-center mt-4 px-4  md:px-0">
+
+  <div class="flex items-center h-full">
+    <svg width="80" height="40" viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" class="block md:w-[100px] md:h-[50px]">
+      <defs>
+        <linearGradient id="gradRedBlack" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#000000; stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#FF0000; stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      <text x="0" y="65" font-family="Arial Black, sans-serif" font-size="80" font-weight="900"
+        fill="url(#gradRedBlack)" letter-spacing="-5">
+        GT
+      </text>
+    </svg>
+  </div>
+
+  <!-- Desktop Menu -->
+  <ul class="hidden md:flex flex-row gap-x-7 items-center">
+    <li><a href="#home" class="hover:font-semibold hover:text-red-800 transition">Home</a></li>
+    <li><a href="#about" class="hover:font-semibold hover:text-red-800 transition">Recommendation</a></li>
+    <li><a href="#products" class="hover:font-semibold hover:text-red-800 transition">Products</a></li>
+    <li><a href="#sosmed" class="hover:font-semibold hover:text-red-800 transition">Contact</a></li>
+  </ul>
+
+  <div class="flex items-center gap-x-3 md:gap-x-6">
+    <button class="flex items-center hover:text-red-800 transition cursor-pointer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5 md:size-6">
+        <path fill-rule="evenodd"
+          d="M7.5 6v.75H5.513c-.96 0-1.764.724-1.865 1.679l-1.263 12A1.875 1.875 0 0 0 4.25 22.5h15.5a1.875 1.875 0 0 0 1.865-2.071l-1.263-12a1.875 1.875 0 0 0-1.865-1.679H16.5V6a4.5 4.5 0 1 0-9 0ZM12 3a3 3 0 0 0-3 3v.75h6V6a3 3 0 0 0-3-3Zm-3 8.25a3 3 0 1 0 6 0v-.75a.75.75 0 0 1 1.5 0v.75a4.5 4.5 0 1 1-9 0v-.75a.75.75 0 0 1 1.5 0v.75Z"
+          clip-rule="evenodd" />
+      </svg>
+    </button>
+    
+    <a href="#"
+      class="hidden md:inline-flex text-sm md:text-base bg-red-800 hover:bg-red-900 text-white py-2 px-4 md:px-6 rounded-full font-semibold transition items-center">
+      Sign In
+    </a>
+
+    <!-- Hamburger Button (Mobile Only) -->
+    <button id="hamburger" class="md:hidden flex items-center hover:text-red-800 transition">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+    </button>
+  </div>
+
+</nav>
+
+<!-- Mobile Menu (Hidden by default) -->
+<div id="mobileMenu" class="hidden md:hidden bg-zinc-800 text-white max-w-6xl mx-auto mt-4 rounded-2xl overflow-hidden">
+  <ul class="flex flex-col">
+    <li class="border-b border-zinc-700">
+      <a href="#home" class="block px-6 py-4 hover:bg-red-800 transition">Home</a>
+    </li>
+    <li class="border-b border-zinc-700">
+      <a href="#about" class="block px-6 py-4 hover:bg-red-800 transition">Recommendation</a>
+    </li>
+    <li class="border-b border-zinc-700">
+      <a href="#products" class="block px-6 py-4 hover:bg-red-800 transition">Products</a>
+    </li>
+    <li class="border-b border-zinc-700">
+      <a href="#sosmed" class="block px-6 py-4 hover:bg-red-800 transition">Contact</a>
+    </li>
+    <li>
+      <a href="#" class="block px-6 py-4 bg-red-800 hover:bg-red-900 transition font-semibold text-center">
+        Sign In
+      </a>
+    </li>
+  </ul>
+</div>
+<!-- Navbar End -->
+
+  <!-- Home Section Start -->
+  <section class="hero max-w-6xl mx-auto py-8 md:py-12 px-4 md:px-0 " id="home">
+    <div class="flex flex-col md:flex-row items-center md:justify-between gap-8">
+      <div class="flex flex-col gap-y-10">
+        <div
+          class="w-fit gap-x-2 px-3 py-2 small-badge flex flex-row bg-gradient-to-r from-black via-red-950 to-red-600 small-badge text-white rounded-full">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+            <path fill-rule="evenodd"
+              d="M8.25 6.75a3.75 3.75 0 1 1 7.5 0 3.75 3.75 0 0 1-7.5 0ZM15.75 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM2.25 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM6.31 15.117A6.745 6.745 0 0 1 12 12a6.745 6.745 0 0 1 6.709 7.498.75.75 0 0 1-.372.568A12.696 12.696 0 0 1 12 21.75c-2.305 0-4.47-.612-6.337-1.684a.75.75 0 0 1-.372-.568 6.787 6.787 0 0 1 1.019-4.38Z"
+              clip-rule="evenodd" />
+            <path
+              d="M5.082 14.254a8.287 8.287 0 0 0-1.308 5.135 9.687 9.687 0 0 1-1.764-.44l-.115-.04a.563.563 0 0 1-.373-.487l-.01-.121a3.75 3.75 0 0 1 3.57-4.047ZM20.226 19.389a8.287 8.287 0 0 0-1.308-5.135 3.75 3.75 0 0 1 3.57 4.047l-.01.121a.563.563 0 0 1-.373.486l-.115.04c-.567.2-1.156.349-1.764.441Z" />
+          </svg>
+
+          <p class="text-white font-semibold text-indigo-950 font-semibold ">Friends Become Family </p>
+        </div>
+        <div class="flex flex-col gap-y-2">
+          <h1 class="text-red-800 font-['DM Serif Text'] font-bold md:text-[75px] text-5xl leading-none"> EXCLUSIVE <br>
+            Merchandise
+          </h1>
+          <p class="mt-4 text-base leading-loose text-gray-500"> We sell with maximum quality materials and <br> designs
+            and
+            of course exclusive for customers.</p>
+          <a href="#products"
+            class="md:w-fit mt-4 text-md bg-white hover:bg-red-900 text-gray py-2 px-6 rounded-full font-semibold transition inline-flex justify-center items-center">
+            BUY NOW
+          </a>
+        </div>
+      </div>
+      <div class="flex flex-row items-center justify-center">
+        <img src="img/hero example.jpg" class="mt-2 sm-p6 rounded-2xl md:h-[520px]">
+      </div>
+    </div>
+  </section>
+  <!-- Home Section End -->
+
+  <!-- KEUNGGULAN start -->
+  <section class="keunggulan md:max-w-6xl mx-auto mt-2 px-4 md:px-0 " id="home">
+    <h2 class="text-gray-500 font-[DM Serif Text] font-semibold text-xl mb-3 text-center">Why Our Brand</h2>
+
+    <div class="grid md:grid-cols-4 md:gap-x-8 gap-y-4 rounded-4xl">
+      <div class="my-card flex flex-col gap-y-5 bg-zinc-800 rounded-2xl p-5 text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+          class="size-6">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        </svg>
+        <div class="flex flex-col gap-y-1">
+          <h3 class="font-bold">Affordable Prices</h3>
+          <p class="text-base leading-loose text-gray-500 leading-relaxed"> We sell with maximum quality materials and
+            of course exclusive for customers.</p>
+        </div>
+      </div>
+
+      <div class="my-card flex flex-col gap-y-5 bg-zinc-800 rounded-2xl p-5 text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+          class="size-6">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+        </svg>
+
+        <div class="flex flex-col gap-y-1">
+          <h3 class="font-bold">Fast Shipping</h3>
+          <p class="text-base leading-loose text-gray-500 leading-relaxed"> We prepare many shipments, of course we
+            really care about the accuracy and reliability of shipments to customers.</p>
+        </div>
+      </div>
+
+      <div
+        class="my-card flex flex-col gap-y-5 bg-gradient-to-r from-black via-red-950 to-red-600 rounded-2xl p-5 text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+          <path fill-rule="evenodd"
+            d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
+            clip-rule="evenodd" />
+        </svg>
+
+        <div class="flex flex-col gap-y-1">
+          <h3 class="font-bold">Exclusive Design</h3>
+          <p class="text-base leading-loose text-gray-500 leading-relaxed">Our designs are always new, elegant and
+            exclusive, which of
+            course pampers customers.</p>
+        </div>
+      </div>
+
+      <div class="my-card flex flex-col gap-y-5 bg-zinc-800 rounded-2xl p-5 text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+          <path fill-rule="evenodd"
+            d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z"
+            clip-rule="evenodd" />
+        </svg>
+        <div class="flex flex-col gap-y-1">
+          <h3 class="font-bold">Customer Satisfaction</h3>
+          <p class="text-base leading-loose text-gray-500 leading-relaxed"> We sell with maximum quality materials and
+            <br> designs
+            and
+            of course exclusive for customers.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NYELIP -->
+  </section>
+  <!-- KEUNGGULAN End -->
+
+  <!-- About Section Start -->
+  <section class="about  mt-10 rounded-2xl p-6 md:p-16 max-w-6xl mx-auto " id="about">
+    <h2 class="text-4xl md:text-4xl text-red-800 font-bold text-center mb-12 font-['SN Pro']">
+      BROWSE BY DRESS STYLE
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+      <div class="relative h-[280px] bg-white rounded-3xl overflow-hidden group cursor-pointer md:col-span-1">
+        <span class="absolute top-6 left-8 text-3xl font-semibold z-10">Casual</span>
+        <img src="img/casual.jpg"
+          class="absolute right-0 top-0 h-full w-2/3 object-cover object-top transition duration-500 group-hover:scale-110">
+      </div>
+
+      <div class="relative h-[280px] bg-white rounded-3xl overflow-hidden group cursor-pointer md:col-span-2">
+        <span class="absolute top-6 left-8 text-3xl font-semibold z-10">Formal</span>
+        <img src="img/formal.jpg"
+          class="absolute right-0 top-0 h-full w-full object-cover object-center transition duration-500 group-hover:scale-110">
+      </div>
+
+      <div class="relative h-[280px] bg-white rounded-3xl overflow-hidden group cursor-pointer md:col-span-2">
+        <span class="absolute top-6 left-8 text-3xl font-semibold z-10">Party</span>
+        <img src="img/party2.png"
+          class="absolute right-0 top-0 h-full w-full object-cover object-center transition duration-500 group-hover:scale-110">
+      </div>
+
+      <div class="relative h-[280px] bg-white rounded-3xl overflow-hidden group cursor-pointer md:col-span-1">
+        <span class="absolute top-6 left-8 text-3xl font-semibold z-10">Gym</span>
+        <img src="img/gym.jpg"
+          class="absolute right-0 top-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-110">
+      </div>
+
+    </div>
+  </section>
+  <!-- About Section End -->
+
+  <!-- PRODUCTS SECTION start -->
+  <section class="products max-w-6xl mx-auto md:py-12 px-4 md:px-0 mt-4" id="products">
+    <h1 class="text-red-800 font-[DM Serif Text] font-bold text-4xl text-center mb-4">Featured Products</h1>
+    <h2 class="text-gray-500 font-[DM Serif Text] font-semibold text-2xl mb-3">New Arrivals >>></h2>
+    <div class="grid md:grid-cols-4 gap-x-8 gap-y-4">
+      <div class="my-card flex flex-col gap-y-5 bg-zinc-800 rounded-2xl p-5 text-white">
+        <img class="prsatu" src="img/Products1.png">
+        <div class="flex flex-col gap-y-1 text-center items-center">
+          <h3 class="text-white">Vertical Stripped GT</h3>
+          <svg width="161" height="19" viewBox="0 0 161 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9.24494 0.255127L11.8641 5.89504L18.0374 6.64322L13.4829 10.8771L14.679 16.9794L9.24494 13.9561L3.8109 16.9794L5.00697 10.8771L0.452479 6.64322L6.62573 5.89504L9.24494 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M33.0468 0.255127L35.666 5.89504L41.8393 6.64322L37.2848 10.8771L38.4809 16.9794L33.0468 13.9561L27.6128 16.9794L28.8089 10.8771L24.2544 6.64322L30.4276 5.89504L33.0468 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M56.8487 0.255127L59.4679 5.89504L65.6412 6.64322L61.0867 10.8771L62.2827 16.9794L56.8487 13.9561L51.4147 16.9794L52.6107 10.8771L48.0562 6.64322L54.2295 5.89504L56.8487 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M80.6506 0.255127L83.2698 5.89504L89.4431 6.64322L84.8886 10.8771L86.0846 16.9794L80.6506 13.9561L75.2166 16.9794L76.4126 10.8771L71.8581 6.64322L78.0314 5.89504L80.6506 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M104.452 0.255127L107.072 5.89504L113.245 6.64322L108.69 10.8771L109.887 16.9794L104.452 13.9561L99.0184 16.9794L100.215 10.8771L95.66 6.64322L101.833 5.89504L104.452 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M130.757 15.168C128.741 15.168 127.453 13.908 127.453 11.934H128.461C128.461 13.376 129.343 14.244 130.771 14.244C132.283 14.244 133.263 13.236 133.263 11.752C133.263 10.352 132.353 9.246 130.771 9.246C129.847 9.246 129.007 9.666 128.461 10.268L127.663 10.016L128.867 4.976H133.711V5.9H129.595L128.839 9.05C129.399 8.602 130.127 8.35 130.911 8.35C132.997 8.35 134.285 9.848 134.285 11.724C134.285 13.74 132.857 15.168 130.757 15.168ZM136.694 15.154C136.218 15.154 135.812 14.762 135.812 14.3C135.812 13.824 136.218 13.418 136.694 13.418C137.17 13.418 137.576 13.824 137.576 14.3C137.576 14.762 137.17 15.154 136.694 15.154ZM138.651 9.988C138.651 6.88 140.177 4.78 142.669 4.78C145.147 4.78 146.673 6.88 146.673 9.988C146.673 13.11 145.175 15.182 142.669 15.182C140.149 15.182 138.651 13.11 138.651 9.988ZM139.645 9.988C139.645 12.592 140.751 14.272 142.669 14.272C144.587 14.272 145.693 12.592 145.693 9.988C145.693 7.37 144.587 5.704 142.669 5.704C140.751 5.704 139.645 7.37 139.645 9.988ZM148.39 15H147.438L151.344 4.976H152.324L148.39 15Z"
+              fill="black" />
+            <path
+              d="M156.379 15.168C154.363 15.168 153.075 13.908 153.075 11.934H154.083C154.083 13.376 154.965 14.244 156.393 14.244C157.905 14.244 158.885 13.236 158.885 11.752C158.885 10.352 157.975 9.246 156.393 9.246C155.469 9.246 154.629 9.666 154.083 10.268L153.285 10.016L154.489 4.976H159.333V5.9H155.217L154.461 9.05C155.021 8.602 155.749 8.35 156.533 8.35C158.619 8.35 159.907 9.848 159.907 11.724C159.907 13.74 158.479 15.168 156.379 15.168Z"
+              fill="black" fill-opacity="0.6" />
+          </svg>
+
+          <p class="text-semibold text-gray-500 leading-relaxed"> VOL 1 ON GT MERCH</p>
+        </div>
+        <a href="#" class="text-sky-600 text-md font-semibold text-center hover:text-white">
+          View
+        </a>
+      </div>
+
+      <div class="my-card flex flex-col gap-y-5 bg-zinc-800 rounded-2xl p-5 text-white">
+        <img class="prsatu" src="img/Products2.png">
+        <div class="flex flex-col gap-y-1 text-center items-center">
+          <h3 class="text-white">T-Shirt with Tape</h3>
+          <svg width="161" height="19" viewBox="0 0 161 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9.24494 0.255127L11.8641 5.89504L18.0374 6.64322L13.4829 10.8771L14.679 16.9794L9.24494 13.9561L3.8109 16.9794L5.00697 10.8771L0.452479 6.64322L6.62573 5.89504L9.24494 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M33.0468 0.255127L35.666 5.89504L41.8393 6.64322L37.2848 10.8771L38.4809 16.9794L33.0468 13.9561L27.6128 16.9794L28.8089 10.8771L24.2544 6.64322L30.4276 5.89504L33.0468 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M56.8487 0.255127L59.4679 5.89504L65.6412 6.64322L61.0867 10.8771L62.2827 16.9794L56.8487 13.9561L51.4147 16.9794L52.6107 10.8771L48.0562 6.64322L54.2295 5.89504L56.8487 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M80.6506 0.255127L83.2698 5.89504L89.4431 6.64322L84.8886 10.8771L86.0846 16.9794L80.6506 13.9561L75.2166 16.9794L76.4126 10.8771L71.8581 6.64322L78.0314 5.89504L80.6506 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M104.452 0.255127L107.072 5.89504L113.245 6.64322L108.69 10.8771L109.887 16.9794L104.452 13.9561L99.0184 16.9794L100.215 10.8771L95.66 6.64322L101.833 5.89504L104.452 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M130.757 15.168C128.741 15.168 127.453 13.908 127.453 11.934H128.461C128.461 13.376 129.343 14.244 130.771 14.244C132.283 14.244 133.263 13.236 133.263 11.752C133.263 10.352 132.353 9.246 130.771 9.246C129.847 9.246 129.007 9.666 128.461 10.268L127.663 10.016L128.867 4.976H133.711V5.9H129.595L128.839 9.05C129.399 8.602 130.127 8.35 130.911 8.35C132.997 8.35 134.285 9.848 134.285 11.724C134.285 13.74 132.857 15.168 130.757 15.168ZM136.694 15.154C136.218 15.154 135.812 14.762 135.812 14.3C135.812 13.824 136.218 13.418 136.694 13.418C137.17 13.418 137.576 13.824 137.576 14.3C137.576 14.762 137.17 15.154 136.694 15.154ZM138.651 9.988C138.651 6.88 140.177 4.78 142.669 4.78C145.147 4.78 146.673 6.88 146.673 9.988C146.673 13.11 145.175 15.182 142.669 15.182C140.149 15.182 138.651 13.11 138.651 9.988ZM139.645 9.988C139.645 12.592 140.751 14.272 142.669 14.272C144.587 14.272 145.693 12.592 145.693 9.988C145.693 7.37 144.587 5.704 142.669 5.704C140.751 5.704 139.645 7.37 139.645 9.988ZM148.39 15H147.438L151.344 4.976H152.324L148.39 15Z"
+              fill="black" />
+            <path
+              d="M156.379 15.168C154.363 15.168 153.075 13.908 153.075 11.934H154.083C154.083 13.376 154.965 14.244 156.393 14.244C157.905 14.244 158.885 13.236 158.885 11.752C158.885 10.352 157.975 9.246 156.393 9.246C155.469 9.246 154.629 9.666 154.083 10.268L153.285 10.016L154.489 4.976H159.333V5.9H155.217L154.461 9.05C155.021 8.602 155.749 8.35 156.533 8.35C158.619 8.35 159.907 9.848 159.907 11.724C159.907 13.74 158.479 15.168 156.379 15.168Z"
+              fill="black" fill-opacity="0.6" />
+          </svg>
+
+          <p class="text-semibold text-gray-500 leading-relaxed"> -VOLUME 1 ON GT MERCH-</p>
+        </div>
+        <a href="#" class="text-sky-600 text-md font-semibold text-center hover:text-white">
+          View
+        </a>
+      </div>
+
+      <div class="my-card flex flex-col gap-y-5 bg-zinc-800 rounded-2xl p-5 text-white">
+        <img class="prsatu" src="img/Products3.png">
+        <div class="flex flex-col gap-y-1 text-center items-center">
+          <h3 class="text-white">Black Stripped GT</h3>
+          <svg width="161" height="19" viewBox="0 0 161 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9.24494 0.255127L11.8641 5.89504L18.0374 6.64322L13.4829 10.8771L14.679 16.9794L9.24494 13.9561L3.8109 16.9794L5.00697 10.8771L0.452479 6.64322L6.62573 5.89504L9.24494 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M33.0468 0.255127L35.666 5.89504L41.8393 6.64322L37.2848 10.8771L38.4809 16.9794L33.0468 13.9561L27.6128 16.9794L28.8089 10.8771L24.2544 6.64322L30.4276 5.89504L33.0468 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M56.8487 0.255127L59.4679 5.89504L65.6412 6.64322L61.0867 10.8771L62.2827 16.9794L56.8487 13.9561L51.4147 16.9794L52.6107 10.8771L48.0562 6.64322L54.2295 5.89504L56.8487 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M80.6506 0.255127L83.2698 5.89504L89.4431 6.64322L84.8886 10.8771L86.0846 16.9794L80.6506 13.9561L75.2166 16.9794L76.4126 10.8771L71.8581 6.64322L78.0314 5.89504L80.6506 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M104.452 0.255127L107.072 5.89504L113.245 6.64322L108.69 10.8771L109.887 16.9794L104.452 13.9561L99.0184 16.9794L100.215 10.8771L95.66 6.64322L101.833 5.89504L104.452 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M130.757 15.168C128.741 15.168 127.453 13.908 127.453 11.934H128.461C128.461 13.376 129.343 14.244 130.771 14.244C132.283 14.244 133.263 13.236 133.263 11.752C133.263 10.352 132.353 9.246 130.771 9.246C129.847 9.246 129.007 9.666 128.461 10.268L127.663 10.016L128.867 4.976H133.711V5.9H129.595L128.839 9.05C129.399 8.602 130.127 8.35 130.911 8.35C132.997 8.35 134.285 9.848 134.285 11.724C134.285 13.74 132.857 15.168 130.757 15.168ZM136.694 15.154C136.218 15.154 135.812 14.762 135.812 14.3C135.812 13.824 136.218 13.418 136.694 13.418C137.17 13.418 137.576 13.824 137.576 14.3C137.576 14.762 137.17 15.154 136.694 15.154ZM138.651 9.988C138.651 6.88 140.177 4.78 142.669 4.78C145.147 4.78 146.673 6.88 146.673 9.988C146.673 13.11 145.175 15.182 142.669 15.182C140.149 15.182 138.651 13.11 138.651 9.988ZM139.645 9.988C139.645 12.592 140.751 14.272 142.669 14.272C144.587 14.272 145.693 12.592 145.693 9.988C145.693 7.37 144.587 5.704 142.669 5.704C140.751 5.704 139.645 7.37 139.645 9.988ZM148.39 15H147.438L151.344 4.976H152.324L148.39 15Z"
+              fill="black" />
+            <path
+              d="M156.379 15.168C154.363 15.168 153.075 13.908 153.075 11.934H154.083C154.083 13.376 154.965 14.244 156.393 14.244C157.905 14.244 158.885 13.236 158.885 11.752C158.885 10.352 157.975 9.246 156.393 9.246C155.469 9.246 154.629 9.666 154.083 10.268L153.285 10.016L154.489 4.976H159.333V5.9H155.217L154.461 9.05C155.021 8.602 155.749 8.35 156.533 8.35C158.619 8.35 159.907 9.848 159.907 11.724C159.907 13.74 158.479 15.168 156.379 15.168Z"
+              fill="black" fill-opacity="0.6" />
+          </svg>
+
+          <p class="text-semibold text-gray-500 leading-relaxed"> -VOLUME 1 ON GT MERCH-</p>
+        </div>
+        <a href="#" class="text-sky-600 text-md font-semibold text-center hover:text-white">
+          View
+        </a>
+      </div>
+      <div class="my-card flex flex-col gap-y-5 bg-zinc-800 rounded-2xl p-5 text-white">
+        <img class="prsatu" src="img/Products4.png">
+        <div class="flex flex-col gap-y-1 text-center items-center">
+          <h3 class="text-white">Sleeve Stripped GT</h3>
+          <svg width="161" height="19" viewBox="0 0 161 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9.24494 0.255127L11.8641 5.89504L18.0374 6.64322L13.4829 10.8771L14.679 16.9794L9.24494 13.9561L3.8109 16.9794L5.00697 10.8771L0.452479 6.64322L6.62573 5.89504L9.24494 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M33.0468 0.255127L35.666 5.89504L41.8393 6.64322L37.2848 10.8771L38.4809 16.9794L33.0468 13.9561L27.6128 16.9794L28.8089 10.8771L24.2544 6.64322L30.4276 5.89504L33.0468 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M56.8487 0.255127L59.4679 5.89504L65.6412 6.64322L61.0867 10.8771L62.2827 16.9794L56.8487 13.9561L51.4147 16.9794L52.6107 10.8771L48.0562 6.64322L54.2295 5.89504L56.8487 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M80.6506 0.255127L83.2698 5.89504L89.4431 6.64322L84.8886 10.8771L86.0846 16.9794L80.6506 13.9561L75.2166 16.9794L76.4126 10.8771L71.8581 6.64322L78.0314 5.89504L80.6506 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M104.452 0.255127L107.072 5.89504L113.245 6.64322L108.69 10.8771L109.887 16.9794L104.452 13.9561L99.0184 16.9794L100.215 10.8771L95.66 6.64322L101.833 5.89504L104.452 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M130.757 15.168C128.741 15.168 127.453 13.908 127.453 11.934H128.461C128.461 13.376 129.343 14.244 130.771 14.244C132.283 14.244 133.263 13.236 133.263 11.752C133.263 10.352 132.353 9.246 130.771 9.246C129.847 9.246 129.007 9.666 128.461 10.268L127.663 10.016L128.867 4.976H133.711V5.9H129.595L128.839 9.05C129.399 8.602 130.127 8.35 130.911 8.35C132.997 8.35 134.285 9.848 134.285 11.724C134.285 13.74 132.857 15.168 130.757 15.168ZM136.694 15.154C136.218 15.154 135.812 14.762 135.812 14.3C135.812 13.824 136.218 13.418 136.694 13.418C137.17 13.418 137.576 13.824 137.576 14.3C137.576 14.762 137.17 15.154 136.694 15.154ZM138.651 9.988C138.651 6.88 140.177 4.78 142.669 4.78C145.147 4.78 146.673 6.88 146.673 9.988C146.673 13.11 145.175 15.182 142.669 15.182C140.149 15.182 138.651 13.11 138.651 9.988ZM139.645 9.988C139.645 12.592 140.751 14.272 142.669 14.272C144.587 14.272 145.693 12.592 145.693 9.988C145.693 7.37 144.587 5.704 142.669 5.704C140.751 5.704 139.645 7.37 139.645 9.988ZM148.39 15H147.438L151.344 4.976H152.324L148.39 15Z"
+              fill="black" />
+            <path
+              d="M156.379 15.168C154.363 15.168 153.075 13.908 153.075 11.934H154.083C154.083 13.376 154.965 14.244 156.393 14.244C157.905 14.244 158.885 13.236 158.885 11.752C158.885 10.352 157.975 9.246 156.393 9.246C155.469 9.246 154.629 9.666 154.083 10.268L153.285 10.016L154.489 4.976H159.333V5.9H155.217L154.461 9.05C155.021 8.602 155.749 8.35 156.533 8.35C158.619 8.35 159.907 9.848 159.907 11.724C159.907 13.74 158.479 15.168 156.379 15.168Z"
+              fill="black" fill-opacity="0.6" />
+          </svg>
+
+          <p class="text-semibold text-gray-500 leading-relaxed"> -VOLUME 1 ON GT MERCH-</p>
+        </div>
+        <a href="#" class="text-sky-600 text-md font-semibold text-center hover:text-white">
+          View
+        </a>
+      </div>
+    </div>
+
+    <h1 class="text-gray-500 font-[DM Serif Text] font-semibold text-2xl mt-10">TOP SELLING >>></h1>
+    <div class="grid md:grid-cols-4 gap-x-8 gap-y-4 mt-2">
+      <div class="my-card flex flex-col gap-y-5 bg-zinc-800 rounded-2xl p-5 text-white">
+        <img class="prsatu" src="img/TS1.png">
+        <div class="flex flex-col gap-y-1 text-center items-center">
+          <h3 class="text-white">Polo Contrast Trims</h3>
+          <svg width="161" height="19" viewBox="0 0 161 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9.24494 0.255127L11.8641 5.89504L18.0374 6.64322L13.4829 10.8771L14.679 16.9794L9.24494 13.9561L3.8109 16.9794L5.00697 10.8771L0.452479 6.64322L6.62573 5.89504L9.24494 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M33.0468 0.255127L35.666 5.89504L41.8393 6.64322L37.2848 10.8771L38.4809 16.9794L33.0468 13.9561L27.6128 16.9794L28.8089 10.8771L24.2544 6.64322L30.4276 5.89504L33.0468 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M56.8487 0.255127L59.4679 5.89504L65.6412 6.64322L61.0867 10.8771L62.2827 16.9794L56.8487 13.9561L51.4147 16.9794L52.6107 10.8771L48.0562 6.64322L54.2295 5.89504L56.8487 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M80.6506 0.255127L83.2698 5.89504L89.4431 6.64322L84.8886 10.8771L86.0846 16.9794L80.6506 13.9561L75.2166 16.9794L76.4126 10.8771L71.8581 6.64322L78.0314 5.89504L80.6506 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M104.452 0.255127L107.072 5.89504L113.245 6.64322L108.69 10.8771L109.887 16.9794L104.452 13.9561L99.0184 16.9794L100.215 10.8771L95.66 6.64322L101.833 5.89504L104.452 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M130.757 15.168C128.741 15.168 127.453 13.908 127.453 11.934H128.461C128.461 13.376 129.343 14.244 130.771 14.244C132.283 14.244 133.263 13.236 133.263 11.752C133.263 10.352 132.353 9.246 130.771 9.246C129.847 9.246 129.007 9.666 128.461 10.268L127.663 10.016L128.867 4.976H133.711V5.9H129.595L128.839 9.05C129.399 8.602 130.127 8.35 130.911 8.35C132.997 8.35 134.285 9.848 134.285 11.724C134.285 13.74 132.857 15.168 130.757 15.168ZM136.694 15.154C136.218 15.154 135.812 14.762 135.812 14.3C135.812 13.824 136.218 13.418 136.694 13.418C137.17 13.418 137.576 13.824 137.576 14.3C137.576 14.762 137.17 15.154 136.694 15.154ZM138.651 9.988C138.651 6.88 140.177 4.78 142.669 4.78C145.147 4.78 146.673 6.88 146.673 9.988C146.673 13.11 145.175 15.182 142.669 15.182C140.149 15.182 138.651 13.11 138.651 9.988ZM139.645 9.988C139.645 12.592 140.751 14.272 142.669 14.272C144.587 14.272 145.693 12.592 145.693 9.988C145.693 7.37 144.587 5.704 142.669 5.704C140.751 5.704 139.645 7.37 139.645 9.988ZM148.39 15H147.438L151.344 4.976H152.324L148.39 15Z"
+              fill="black" />
+            <path
+              d="M156.379 15.168C154.363 15.168 153.075 13.908 153.075 11.934H154.083C154.083 13.376 154.965 14.244 156.393 14.244C157.905 14.244 158.885 13.236 158.885 11.752C158.885 10.352 157.975 9.246 156.393 9.246C155.469 9.246 154.629 9.666 154.083 10.268L153.285 10.016L154.489 4.976H159.333V5.9H155.217L154.461 9.05C155.021 8.602 155.749 8.35 156.533 8.35C158.619 8.35 159.907 9.848 159.907 11.724C159.907 13.74 158.479 15.168 156.379 15.168Z"
+              fill="black" fill-opacity="0.6" />
+          </svg>
+
+          <p class="text-semibold text-gray-500 leading-relaxed"> VOL 1 ON GT MERCH</p>
+        </div>
+        <a href="#" class="text-sky-600 text-md font-semibold text-center hover:text-white">
+          View
+        </a>
+      </div>
+
+      <div class="my-card flex flex-col gap-y-5 bg-zinc-800 rounded-2xl p-5 text-white">
+        <img class="prsatu" src="img/TS2bnr.png">
+        <div class="flex flex-col gap-y-1 text-center items-center">
+          <h3 class="text-white">Courage T-Shirt</h3>
+          <svg width="161" height="19" viewBox="0 0 161 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9.24494 0.255127L11.8641 5.89504L18.0374 6.64322L13.4829 10.8771L14.679 16.9794L9.24494 13.9561L3.8109 16.9794L5.00697 10.8771L0.452479 6.64322L6.62573 5.89504L9.24494 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M33.0468 0.255127L35.666 5.89504L41.8393 6.64322L37.2848 10.8771L38.4809 16.9794L33.0468 13.9561L27.6128 16.9794L28.8089 10.8771L24.2544 6.64322L30.4276 5.89504L33.0468 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M56.8487 0.255127L59.4679 5.89504L65.6412 6.64322L61.0867 10.8771L62.2827 16.9794L56.8487 13.9561L51.4147 16.9794L52.6107 10.8771L48.0562 6.64322L54.2295 5.89504L56.8487 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M80.6506 0.255127L83.2698 5.89504L89.4431 6.64322L84.8886 10.8771L86.0846 16.9794L80.6506 13.9561L75.2166 16.9794L76.4126 10.8771L71.8581 6.64322L78.0314 5.89504L80.6506 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M104.452 0.255127L107.072 5.89504L113.245 6.64322L108.69 10.8771L109.887 16.9794L104.452 13.9561L99.0184 16.9794L100.215 10.8771L95.66 6.64322L101.833 5.89504L104.452 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M130.757 15.168C128.741 15.168 127.453 13.908 127.453 11.934H128.461C128.461 13.376 129.343 14.244 130.771 14.244C132.283 14.244 133.263 13.236 133.263 11.752C133.263 10.352 132.353 9.246 130.771 9.246C129.847 9.246 129.007 9.666 128.461 10.268L127.663 10.016L128.867 4.976H133.711V5.9H129.595L128.839 9.05C129.399 8.602 130.127 8.35 130.911 8.35C132.997 8.35 134.285 9.848 134.285 11.724C134.285 13.74 132.857 15.168 130.757 15.168ZM136.694 15.154C136.218 15.154 135.812 14.762 135.812 14.3C135.812 13.824 136.218 13.418 136.694 13.418C137.17 13.418 137.576 13.824 137.576 14.3C137.576 14.762 137.17 15.154 136.694 15.154ZM138.651 9.988C138.651 6.88 140.177 4.78 142.669 4.78C145.147 4.78 146.673 6.88 146.673 9.988C146.673 13.11 145.175 15.182 142.669 15.182C140.149 15.182 138.651 13.11 138.651 9.988ZM139.645 9.988C139.645 12.592 140.751 14.272 142.669 14.272C144.587 14.272 145.693 12.592 145.693 9.988C145.693 7.37 144.587 5.704 142.669 5.704C140.751 5.704 139.645 7.37 139.645 9.988ZM148.39 15H147.438L151.344 4.976H152.324L148.39 15Z"
+              fill="black" />
+            <path
+              d="M156.379 15.168C154.363 15.168 153.075 13.908 153.075 11.934H154.083C154.083 13.376 154.965 14.244 156.393 14.244C157.905 14.244 158.885 13.236 158.885 11.752C158.885 10.352 157.975 9.246 156.393 9.246C155.469 9.246 154.629 9.666 154.083 10.268L153.285 10.016L154.489 4.976H159.333V5.9H155.217L154.461 9.05C155.021 8.602 155.749 8.35 156.533 8.35C158.619 8.35 159.907 9.848 159.907 11.724C159.907 13.74 158.479 15.168 156.379 15.168Z"
+              fill="black" fill-opacity="0.6" />
+          </svg>
+
+          <p class="text-semibold text-gray-500 leading-relaxed"> -VOLUME 1 ON GT MERCH-</p>
+        </div>
+        <a href="#" class="text-sky-600 text-md font-semibold text-center hover:text-white">
+          View
+        </a>
+      </div>
+
+      <div class="my-card flex flex-col gap-y-5 bg-zinc-800 rounded-2xl p-5 text-white">
+        <img class="prsatu" src="img/TS3.png">
+        <div class="flex flex-col gap-y-1 text-center items-center">
+          <h3 class="text-white">Popink GT</h3>
+          <svg width="161" height="19" viewBox="0 0 161 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9.24494 0.255127L11.8641 5.89504L18.0374 6.64322L13.4829 10.8771L14.679 16.9794L9.24494 13.9561L3.8109 16.9794L5.00697 10.8771L0.452479 6.64322L6.62573 5.89504L9.24494 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M33.0468 0.255127L35.666 5.89504L41.8393 6.64322L37.2848 10.8771L38.4809 16.9794L33.0468 13.9561L27.6128 16.9794L28.8089 10.8771L24.2544 6.64322L30.4276 5.89504L33.0468 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M56.8487 0.255127L59.4679 5.89504L65.6412 6.64322L61.0867 10.8771L62.2827 16.9794L56.8487 13.9561L51.4147 16.9794L52.6107 10.8771L48.0562 6.64322L54.2295 5.89504L56.8487 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M80.6506 0.255127L83.2698 5.89504L89.4431 6.64322L84.8886 10.8771L86.0846 16.9794L80.6506 13.9561L75.2166 16.9794L76.4126 10.8771L71.8581 6.64322L78.0314 5.89504L80.6506 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M104.452 0.255127L107.072 5.89504L113.245 6.64322L108.69 10.8771L109.887 16.9794L104.452 13.9561L99.0184 16.9794L100.215 10.8771L95.66 6.64322L101.833 5.89504L104.452 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M130.757 15.168C128.741 15.168 127.453 13.908 127.453 11.934H128.461C128.461 13.376 129.343 14.244 130.771 14.244C132.283 14.244 133.263 13.236 133.263 11.752C133.263 10.352 132.353 9.246 130.771 9.246C129.847 9.246 129.007 9.666 128.461 10.268L127.663 10.016L128.867 4.976H133.711V5.9H129.595L128.839 9.05C129.399 8.602 130.127 8.35 130.911 8.35C132.997 8.35 134.285 9.848 134.285 11.724C134.285 13.74 132.857 15.168 130.757 15.168ZM136.694 15.154C136.218 15.154 135.812 14.762 135.812 14.3C135.812 13.824 136.218 13.418 136.694 13.418C137.17 13.418 137.576 13.824 137.576 14.3C137.576 14.762 137.17 15.154 136.694 15.154ZM138.651 9.988C138.651 6.88 140.177 4.78 142.669 4.78C145.147 4.78 146.673 6.88 146.673 9.988C146.673 13.11 145.175 15.182 142.669 15.182C140.149 15.182 138.651 13.11 138.651 9.988ZM139.645 9.988C139.645 12.592 140.751 14.272 142.669 14.272C144.587 14.272 145.693 12.592 145.693 9.988C145.693 7.37 144.587 5.704 142.669 5.704C140.751 5.704 139.645 7.37 139.645 9.988ZM148.39 15H147.438L151.344 4.976H152.324L148.39 15Z"
+              fill="black" />
+            <path
+              d="M156.379 15.168C154.363 15.168 153.075 13.908 153.075 11.934H154.083C154.083 13.376 154.965 14.244 156.393 14.244C157.905 14.244 158.885 13.236 158.885 11.752C158.885 10.352 157.975 9.246 156.393 9.246C155.469 9.246 154.629 9.666 154.083 10.268L153.285 10.016L154.489 4.976H159.333V5.9H155.217L154.461 9.05C155.021 8.602 155.749 8.35 156.533 8.35C158.619 8.35 159.907 9.848 159.907 11.724C159.907 13.74 158.479 15.168 156.379 15.168Z"
+              fill="black" fill-opacity="0.6" />
+          </svg>
+
+          <p class="text-semibold text-gray-500 leading-relaxed"> -VOLUME 1 ON GT MERCH-</p>
+        </div>
+        <a href="#" class="text-sky-600 text-md font-semibold text-center hover:text-white">
+          View
+        </a>
+      </div>
+
+      <div class="my-card flex flex-col gap-y-5 bg-zinc-800 rounded-2xl p-5 text-white">
+        <img class="prsatu" src="img/TS4.png">
+        <div class="flex flex-col gap-y-1 text-center items-center">
+          <h3 class="text-white">Gradient T-Shirt</h3>
+          <svg width="161" height="19" viewBox="0 0 161 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9.24494 0.255127L11.8641 5.89504L18.0374 6.64322L13.4829 10.8771L14.679 16.9794L9.24494 13.9561L3.8109 16.9794L5.00697 10.8771L0.452479 6.64322L6.62573 5.89504L9.24494 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M33.0468 0.255127L35.666 5.89504L41.8393 6.64322L37.2848 10.8771L38.4809 16.9794L33.0468 13.9561L27.6128 16.9794L28.8089 10.8771L24.2544 6.64322L30.4276 5.89504L33.0468 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M56.8487 0.255127L59.4679 5.89504L65.6412 6.64322L61.0867 10.8771L62.2827 16.9794L56.8487 13.9561L51.4147 16.9794L52.6107 10.8771L48.0562 6.64322L54.2295 5.89504L56.8487 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M80.6506 0.255127L83.2698 5.89504L89.4431 6.64322L84.8886 10.8771L86.0846 16.9794L80.6506 13.9561L75.2166 16.9794L76.4126 10.8771L71.8581 6.64322L78.0314 5.89504L80.6506 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M104.452 0.255127L107.072 5.89504L113.245 6.64322L108.69 10.8771L109.887 16.9794L104.452 13.9561L99.0184 16.9794L100.215 10.8771L95.66 6.64322L101.833 5.89504L104.452 0.255127Z"
+              fill="#FFC633" />
+            <path
+              d="M130.757 15.168C128.741 15.168 127.453 13.908 127.453 11.934H128.461C128.461 13.376 129.343 14.244 130.771 14.244C132.283 14.244 133.263 13.236 133.263 11.752C133.263 10.352 132.353 9.246 130.771 9.246C129.847 9.246 129.007 9.666 128.461 10.268L127.663 10.016L128.867 4.976H133.711V5.9H129.595L128.839 9.05C129.399 8.602 130.127 8.35 130.911 8.35C132.997 8.35 134.285 9.848 134.285 11.724C134.285 13.74 132.857 15.168 130.757 15.168ZM136.694 15.154C136.218 15.154 135.812 14.762 135.812 14.3C135.812 13.824 136.218 13.418 136.694 13.418C137.17 13.418 137.576 13.824 137.576 14.3C137.576 14.762 137.17 15.154 136.694 15.154ZM138.651 9.988C138.651 6.88 140.177 4.78 142.669 4.78C145.147 4.78 146.673 6.88 146.673 9.988C146.673 13.11 145.175 15.182 142.669 15.182C140.149 15.182 138.651 13.11 138.651 9.988ZM139.645 9.988C139.645 12.592 140.751 14.272 142.669 14.272C144.587 14.272 145.693 12.592 145.693 9.988C145.693 7.37 144.587 5.704 142.669 5.704C140.751 5.704 139.645 7.37 139.645 9.988ZM148.39 15H147.438L151.344 4.976H152.324L148.39 15Z"
+              fill="black" />
+            <path
+              d="M156.379 15.168C154.363 15.168 153.075 13.908 153.075 11.934H154.083C154.083 13.376 154.965 14.244 156.393 14.244C157.905 14.244 158.885 13.236 158.885 11.752C158.885 10.352 157.975 9.246 156.393 9.246C155.469 9.246 154.629 9.666 154.083 10.268L153.285 10.016L154.489 4.976H159.333V5.9H155.217L154.461 9.05C155.021 8.602 155.749 8.35 156.533 8.35C158.619 8.35 159.907 9.848 159.907 11.724C159.907 13.74 158.479 15.168 156.379 15.168Z"
+              fill="black" fill-opacity="0.6" />
+          </svg>
+
+          <p class="text-semibold text-gray-500 leading-relaxed"> -VOLUME 1 ON GT MERCH-</p>
+        </div>
+        <a href="#" class="text-sky-600 text-md font-semibold text-center hover:text-white">
+          View
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- PRODUCTS SECTION end -->
+
+  <!-- Socmed start -->
+  <footer class="relative mt-50 md:mt-20 bg-zinc-800 pt-40 pb-10 px-4 md:px-0" id="sosmed">
+
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-7xl px-4 md:mt-8">
+      <div
+        class="bg-gradient-to-r from-black via-red-950 to-red-600 rounded-[20px] p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+        <h2 class="text-white text-3xl md:text-4xl font-black leading-tight max-w-lg">
+          STAY UPTO DATE ABOUT OUR LATEST OFFERS
+        </h2>
+        <form class="w-full md:w-80 flex flex-col gap-3">
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-mail">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </span>
+            <input type="email" placeholder="Enter your email address"
+              class="w-full pl-12 pr-4 py-3 rounded-full focus:outline-none bg-white text-gray-800">
+          </div>
+          <button class="bg-black text-white font-bold py-3 rounded-full transition">
+            Subscribe to Newsletter
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-10 border-b border-gray-300 pb-10">
+      <div class="col-span-2 md:col-span-1 ">
+        <h1 class="text-3xl text-red-800 font-semibold mb-4">GT Merchandise</h1>
+        <p class="text-gray-500 text-sm mb-6">We have clothes that suits your style and which you're proud to wear. From
+          women to men.</p>
+        <div class="flex gap-5 ">
+          <svg xmlns="http://www.w3.org/2000/svg" class="hover:text-white" width="24" height="24" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-instagram-icon lucide-instagram">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+          </svg>
+          <svg role="img" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <title>X</title>
+            <path
+              d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" />
+          </svg>
+          <svg role="img" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <title>WhatsApp</title>
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+          </svg>
+          <svg role="img" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <title>TikTok</title>
+            <path
+              d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+          </svg>
+        </div>
+      </div>
+
+      <nav>
+        <h4 class="font-bold text-white uppercase tracking-widest mb-4">Company</h4>
+        <ul class="text-gray-500 space-y-2 text-sm">
+          <li><a href="#" class="hover:text-black">About</a></li>
+          <li><a href="#" class="hover:text-black">Features</a></li>
+          <li><a href="#" class="hover:text-black">Works</a></li>
+        </ul>
+      </nav>
+      <nav>
+        <h4 class="text-white font-bold uppercase tracking-widest mb-4">Help</h4>
+        <ul class="text-gray-500 space-y-2 text-sm">
+          <li><a href="#" class="hover:text-black">Customer Support</a></li>
+          <li><a href="#" class="hover:text-black">Delivery Details</a></li>
+          <li><a href="#" class="hover:text-black">Terms & Conditions</a></li>
+          <li><a href="#" class="hover:text-black">Privacy Policy</a></li>
+        </ul>
+      </nav>
+      <nav>
+        <h4 class="text-white font-bold uppercase tracking-widest mb-4">FAQ</h4>
+        <ul class="text-gray-500 space-y-2 text-sm">
+          <li><a href="#" class="hover:text-black">Account</a></li>
+          <li><a href="#" class="hover:text-black">Manage Deliveries</a></li>
+          <li><a href="#products" class="hover:text-black">Orders</a></li>
+        </ul>
+      </nav>
+      <nav>
+        <h4 class="text-white font-bold uppercase tracking-widest mb-4">Resources</h4>
+        <ul class="text-gray-500 space-y-2 text-sm">
+          <li><a href="#" class="hover:text-black">Free eBooks</a></li>
+          <li><a href="#" class="hover:text-black">Development Tutorial</a></li>
+          <li><a href="#" class="hover:text-black">How to - Blog</a></li>
+          <li><a href="#" class="hover:text-black">Youtube Playlist</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-center">
+      <p class="text-gray-500 text-sm ">Gank Tabah © 2026, All Rights Reserved</p>
+      <div class="flex gap-4">
+        <img src="img/QRIS.webp" alt="Qris" class="h-6 bg-white">
+        <img src="img/BCA2.png" alt="BCA" class="h-6">
+        <img src="img/BRI2.png" alt="BRI" class="h-6">
+        <img src="img/BTN2.png" alt="BTN" class="h-5">
+        <img src="img/mandiri2.png" alt="Google Pay" class="h-6 bg-white">
+      </div>
+    </div>
+  </footer>
+  <!-- Socmed End -->
+</body>
+
+</html>

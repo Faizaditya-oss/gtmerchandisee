@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Items GT</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Knewave&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+        rel="stylesheet">
+    <script src="./src/items.js" defer></script>
+    <link rel="icon" type="image/png" href="img/favandro.png">
+</head>
+
+<body class="bg-neutral-900 font-['Poppins']">
+    <!-- Navbar Start -->
+    <nav
+        class="sticky top-0 z-50 bg-neutral-900 shadow-lg flex flex-row text-white max-w-6xl mx-auto justify-between items-center mt-4 px-4 md:px-0">
+
+        <div class="flex items-center h-full">
+            <a href="index.html">
+                <svg width="80" height="40" viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"
+                    class="block md:w-[100px] md:h-[50px]">
+                    <defs>
+                        <linearGradient id="gradRedBlack" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#000000; stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#FF0000; stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <text x="0" y="65" font-family="Arial Black, sans-serif" font-size="80" font-weight="900"
+                        fill="url(#gradRedBlack)" letter-spacing="-5">
+                        GT
+                    </text>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Desktop Menu -->
+        <ul class="hidden md:flex flex-row gap-x-7 items-center">
+            <li><a href="index.html" class="hover:font-semibold hover:text-red-800 transition">Home</a></li>
+            <li><a href="index.html#about" class="hover:font-semibold hover:text-red-800 transition">Recommendation</a>
+            </li>
+            <li><a href="index.html#products" class="hover:font-semibold hover:text-red-800 transition">Products</a></li>
+            <li><a href="index.html#sosmed" class="hover:font-semibold hover:text-red-800 transition">Contact</a></li>
+        </ul>
+
+        <div class="flex items-center gap-x-3 md:gap-x-6">
+            <button class="flex items-center hover:text-red-800 transition cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                    class="size-5 md:size-6">
+                    <path fill-rule="evenodd"
+                        d="M7.5 6v.75H5.513c-.96 0-1.764.724-1.865 1.679l-1.263 12A1.875 1.875 0 0 0 4.25 22.5h15.5a1.875 1.875 0 0 0 1.865-2.071l-1.263-12a1.875 1.875 0 0 0-1.865-1.679H16.5V6a4.5 4.5 0 1 0-9 0ZM12 3a3 3 0 0 0-3 3v.75h6V6a3 3 0 0 0-3-3Zm-3 8.25a3 3 0 1 0 6 0v-.75a.75.75 0 0 1 1.5 0v.75a4.5 4.5 0 1 1-9 0v-.75a.75.75 0 0 1 1.5 0v.75Z"
+                        clip-rule="evenodd" />
+                </svg>
+            </button>
+
+            <a href="#"
+                class="hidden md:inline-flex text-sm md:text-base bg-red-800 hover:bg-red-900 text-white py-2 px-4 md:px-6 rounded-full font-semibold transition items-center">
+                Sign In
+            </a>
+
+            <!-- Hamburger Button (Mobile Only) -->
+            <button id="hamburger" class="md:hidden flex items-center hover:text-red-800 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </button>
+        </div>
+
+    </nav>
+
+    <!-- Mobile Menu (Hidden by default) -->
+    <div id="mobileMenu"
+        class="hidden md:hidden bg-zinc-800 text-white max-w-6xl mx-auto mt-4 rounded-2xl overflow-hidden">
+        <ul class="flex flex-col">
+            <li class="border-b border-zinc-700">
+                <a href="index.html#products" class="block px-6 py-4 hover:bg-red-800 transition">Home</a>
+            </li>
+            <li class="border-b border-zinc-700">
+                <a href="index.html#products" class="block px-6 py-4 hover:bg-red-800 transition">Recommendation</a>
+            </li>
+            <li class="border-b border-zinc-700">
+                <a href="index.html#products" class="block px-6 py-4 hover:bg-red-800 transition">Products</a>
+            </li>
+            <li class="border-b border-zinc-700">
+                <a href="index.html#sosmed" class="block px-6 py-4 hover:bg-red-800 transition">Contact</a>
+            </li>
+            <li>
+                <a href="#" class="block px-6 py-4 bg-red-800 hover:bg-red-900 transition font-semibold text-center">
+                    Sign In
+                </a>
+            </li>
+        </ul>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- ALL ITEMS SECTION -->
+    <section class="all-items max-w-6xl mx-auto md:py-12 px-4 md:px-0 mt-8" id="all-items">
+        <h1 class="text-red-800 font-[DM Serif Text] font-bold text-4xl text-center mb-8">ALL ITEMS</h1>
+
+        <!-- Items Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-x-8 md:gap-y-4">
+            <!-- Item 1 -->
+            <div class="my-card flex flex-row md:flex-col gap-x-4 md:gap-x-0 gap-y-5 bg-zinc-800 rounded-2xl p-3 md:p-5 text-white items-center md:items-stretch"
+                data-price="149000">
+                <img class="w-24 h-24 md:w-full md:h-auto object-cover rounded-xl shrink-0 bg-neutral-900 md:bg-transparent"
+                    src="img/Products1.png" alt="Vertical Stripped GT">
+                <div
+                    class="flex flex-col gap-y-0.5 md:gap-y-1 text-left md:text-center items-start md:items-center flex-1 min-w-0">
+                    <h3 class="text-white font-bold truncate w-full md:w-auto text-sm md:text-base">Vertical Stripped GT
+                    </h3>
+                    <p class="text-gray-400 text-sm">Rp 149.000</p>
+                    <p class="text-gray-400 text-xs">VOL 1 ON GT MERCH</p>
+                </div>
+                <div class="flex items-center justify-center gap-2 mt-2 self-center">
+                    <button class="qty-decrease bg-zinc-700 h-8 w-8 flex items-center justify-center rounded">-</button>
+                    <span class="qty-value px-3 text-center">0</span>
+                    <button
+                        class="qty-increase bg-red-800 h-8 w-8 flex items-center justify-center text-white rounded">+</button>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="my-card flex flex-row md:flex-col gap-x-4 md:gap-x-0 gap-y-5 bg-zinc-800 rounded-2xl p-3 md:p-5 text-white items-center md:items-stretch"
+                data-price="159000">
+                <img class="w-24 h-24 md:w-full md:h-auto object-cover rounded-xl shrink-0 bg-neutral-900 md:bg-transparent"
+                    src="img/Products2.png" alt="T-Shirt with Tape">
+                <div
+                    class="flex flex-col gap-y-0.5 md:gap-y-1 text-left md:text-center items-start md:items-center flex-1 min-w-0">
+                    <h3 class="text-white font-bold truncate w-full md:w-auto text-sm md:text-base">T-Shirt with Tape
+                    </h3>
+                    <p class="text-gray-400 text-sm">Rp 159.000</p>
+                    <p class="text-gray-400 text-xs">VOLUME 1 ON GT MERCH</p>
+                </div>
+                <div class="flex items-center justify-center gap-2 mt-2 self-center">
+                    <button class="qty-decrease bg-zinc-700 h-8 w-8 flex items-center justify-center rounded">-</button>
+                    <span class="qty-value px-3 text-center">0</span>
+                    <button
+                        class="qty-increase bg-red-800 h-8 w-8 flex items-center justify-center text-white rounded">+</button>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="my-card flex flex-row md:flex-col gap-x-4 md:gap-x-0 gap-y-5 bg-zinc-800 rounded-2xl p-3 md:p-5 text-white items-center md:items-stretch"
+                data-price="149000">
+                <img class="w-24 h-24 md:w-full md:h-auto object-cover rounded-xl shrink-0 bg-neutral-900 md:bg-transparent"
+                    src="img/Products3.png" alt="Black Stripped GT">
+                <div
+                    class="flex flex-col gap-y-0.5 md:gap-y-1 text-left md:text-center items-start md:items-center flex-1 min-w-0">
+                    <h3 class="text-white font-bold truncate w-full md:w-auto text-sm md:text-base">Black Stripped GT
+                    </h3>
+                    <p class="text-gray-400 text-sm">Rp 149.000</p>
+                    <p class="text-gray-400 text-xs">VOLUME 1 ON GT MERCH</p>
+                </div>
+                <div class="flex items-center justify-center gap-2 mt-2 self-center">
+                    <button class="qty-decrease bg-zinc-700 h-8 w-8 flex items-center justify-center rounded">-</button>
+                    <span class="qty-value px-3 text-center">0</span>
+                    <button
+                        class="qty-increase bg-red-800 h-8 w-8 flex items-center justify-center text-white rounded">+</button>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="my-card flex flex-row md:flex-col gap-x-4 md:gap-x-0 gap-y-5 bg-zinc-800 rounded-2xl p-3 md:p-5 text-white items-center md:items-stretch"
+                data-price="179000">
+                <img class="w-24 h-24 md:w-full md:h-auto object-cover rounded-xl shrink-0 bg-neutral-900 md:bg-transparent"
+                    src="img/Products4.png" alt="Sleeve Stripped GT">
+                <div
+                    class="flex flex-col gap-y-0.5 md:gap-y-1 text-left md:text-center items-start md:items-center flex-1 min-w-0">
+                    <h3 class="text-white font-bold truncate w-full md:w-auto text-sm md:text-base">Sleeve Stripped GT
+                    </h3>
+                    <p class="text-gray-400 text-sm">Rp 179.000</p>
+                    <p class="text-gray-400 text-xs">VOLUME 1 ON GT MERCH</p>
+                </div>
+                <div class="flex items-center justify-center gap-2 mt-2 self-center">
+                    <button class="qty-decrease bg-zinc-700 h-8 w-8 flex items-center justify-center rounded">-</button>
+                    <span class="qty-value px-3 text-center">0</span>
+                    <button
+                        class="qty-increase bg-red-800 h-8 w-8 flex items-center justify-center text-white rounded">+</button>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="my-card flex flex-row md:flex-col gap-x-4 md:gap-x-0 gap-y-5 bg-zinc-800 rounded-2xl p-3 md:p-5 text-white items-center md:items-stretch"
+                data-price="189000">
+                <img class="w-24 h-24 md:w-full md:h-auto object-cover rounded-xl shrink-0 bg-neutral-900 md:bg-transparent"
+                    src="img/TS1.png" alt="Polo Contrast Trims">
+                <div
+                    class="flex flex-col gap-y-0.5 md:gap-y-1 text-left md:text-center items-start md:items-center flex-1 min-w-0">
+                    <h3 class="text-white font-bold truncate w-full md:w-auto text-sm md:text-base">Polo Contrast Trims
+                    </h3>
+                    <p class="text-gray-400 text-sm">Rp 189.000</p>
+                    <p class="text-gray-400 text-xs">VOL 1 ON GT MERCH</p>
+                </div>
+                <div class="flex items-center justify-center gap-2 mt-2 self-center">
+                    <button class="qty-decrease bg-zinc-700 h-8 w-8 flex items-center justify-center rounded">-</button>
+                    <span class="qty-value px-3 text-center">0</span>
+                    <button
+                        class="qty-increase bg-red-800 h-8 w-8 flex items-center justify-center text-white rounded">+</button>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="my-card flex flex-row md:flex-col gap-x-4 md:gap-x-0 gap-y-5 bg-zinc-800 rounded-2xl p-3 md:p-5 text-white items-center md:items-stretch"
+                data-price="165000">
+                <img class="w-24 h-24 md:w-full md:h-auto object-cover rounded-xl shrink-0 bg-neutral-900 md:bg-transparent"
+                    src="img/TS2bnr.png" alt="Courage T-Shirt">
+                <div
+                    class="flex flex-col gap-y-0.5 md:gap-y-1 text-left md:text-center items-start md:items-center flex-1 min-w-0">
+                    <h3 class="text-white font-bold truncate w-full md:w-auto text-sm md:text-base">Courage T-Shirt</h3>
+                    <p class="text-gray-400 text-sm">Rp 165.000</p>
+                    <p class="text-gray-400 text-xs">VOLUME 1 ON GT MERCH</p>
+                </div>
+                <div class="flex items-center justify-center gap-2 mt-2 self-center">
+                    <button class="qty-decrease bg-zinc-700 h-8 w-8 flex items-center justify-center rounded">-</button>
+                    <span class="qty-value px-3 text-center">0</span>
+                    <button
+                        class="qty-increase bg-red-800 h-8 w-8 flex items-center justify-center text-white rounded">+</button>
+                </div>
+            </div>
+
+            <!-- Item 7 -->
+            <div class="my-card flex flex-row md:flex-col gap-x-4 md:gap-x-0 gap-y-5 bg-zinc-800 rounded-2xl p-3 md:p-5 text-white items-center md:items-stretch"
+                data-price="169000">
+                <img class="w-24 h-24 md:w-full md:h-auto object-cover rounded-xl shrink-0 bg-neutral-900 md:bg-transparent"
+                    src="img/TS3.png" alt="Popink GT">
+                <div
+                    class="flex flex-col gap-y-0.5 md:gap-y-1 text-left md:text-center items-start md:items-center flex-1 min-w-0">
+                    <h3 class="text-white font-bold truncate w-full md:w-auto text-sm md:text-base">Popink GT</h3>
+                    <p class="text-gray-400 text-sm">Rp 169.000</p>
+                    <p class="text-gray-400 text-xs">VOLUME 1 ON GT MERCH</p>
+                </div>
+                <div class="flex items-center justify-center gap-2 mt-2 self-center">
+                    <button class="qty-decrease bg-zinc-700 h-8 w-8 flex items-center justify-center rounded">-</button>
+                    <span class="qty-value px-3 text-center">0</span>
+                    <button
+                        class="qty-increase bg-red-800 h-8 w-8 flex items-center justify-center text-white rounded">+</button>
+                </div>
+            </div>
+
+            <!-- Item 8 -->
+            <div class="my-card flex flex-row md:flex-col gap-x-4 md:gap-x-0 gap-y-5 bg-zinc-800 rounded-2xl p-3 md:p-5 text-white items-center md:items-stretch"
+                data-price="175000">
+                <img class="w-24 h-24 md:w-full md:h-auto object-cover rounded-xl shrink-0 bg-neutral-900 md:bg-transparent"
+                    src="img/TS4.png" alt="Gradient T-Shirt">
+                <div
+                    class="flex flex-col gap-y-0.5 md:gap-y-1 text-left md:text-center items-start md:items-center flex-1 min-w-0">
+                    <h3 class="text-white font-bold truncate w-full md:w-auto text-sm md:text-base">Gradient T-Shirt
+                    </h3>
+                    <p class="text-gray-400 text-sm">Rp 175.000</p>
+                    <p class="text-gray-400 text-xs">VOLUME 1 ON GT MERCH</p>
+                </div>
+                <div class="flex items-center justify-center gap-2 mt-2 self-center">
+                    <button class="qty-decrease bg-zinc-700 h-8 w-8 flex items-center justify-center rounded">-</button>
+                    <span class="qty-value px-3 text-center">0</span>
+                    <button
+                        class="qty-increase bg-red-800 h-8 w-8 flex items-center justify-center text-white rounded">+</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div class="flex justify-center items-center mt-10 w-full px-4 md:px-0">
+            <a href="index.html#products"
+                class="w-full md:w-auto bg-red-800 hover:bg-red-900 text-white py-3 px-8 rounded-full font-semibold transition text-center">
+                Kembali ke beranda
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Floating Checkout Button -->
+    <button id="openCheckout"
+        class="fixed bottom-6 right-6 z-50 bg-red-800 text-white px-4 py-2 rounded-full shadow-lg">Checkout (<span
+            id="globalCartCount">0</span>)</button>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 hidden items-center justify-center z-50">
+        <div class="absolute inset-0 bg-black/60" id="checkoutOverlay"></div>
+        <div
+            class="relative bg-white text-zinc-900 rounded-lg p-6 max-w-3xl w-full mx-4 max-h-[80vh] overflow-y-auto shadow-2xl">
+            <button id="closeCheckout" class="absolute top-3 right-3 text-gray-600 hover:text-black text-lg">✕</button>
+            <h2 class="text-2xl font-semibold mb-2 text-center text-red-800">CHECKOUT</h2>
+            <h3 class="text-center text-gray-600 text-sm mb-4">Periksa kembali pesanan Anda sebelum konfirmasi</h3>
+            <div id="checkoutContent" class="space-y-4">
+                <div class="border-t-2 border-b-2 border-gray-200 py-4">
+                    <h3 class="font-bold text-lg mb-3 text-gray-900">📦 Detail Pesanan:</h3>
+                    <ul id="checkoutItems" class="space-y-2 text-sm"></ul>
+                </div>
+
+                <div class="bg-red-50 p-4 rounded border-2 border-red-800 font-bold text-lg text-red-800">
+                    💰 Total Yang Harus Dibayar: Rp <span id="checkoutTotal"
+                        style="display: inline-block; min-width: 150px; background: white; padding: 4px 8px; border-radius: 4px; color: red; font-weight: bold;">0</span>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded border-t-2 border-gray-300">
+                    <h4 class="font-bold text-gray-900 mb-3">🏦 Metode Pembayaran (Transfer Bank):</h4>
+                    <div id="bankList" class="space-y-4"></div>
+                </div>
+
+                <div class="flex justify-end gap-3">
+                    <button id="clearCart"
+                        class="px-4 py-2 bg-gray-400 hover:bg-gray-500 rounded text-white font-semibold transition">Clear
+                        Cart</button>
+                    <button id="confirmPayment"
+                        class="px-4 py-2 bg-red-800 hover:bg-red-900 rounded text-white font-semibold transition">Confirm
+                        Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+
+</html>
